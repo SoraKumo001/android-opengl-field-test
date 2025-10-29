@@ -1,0 +1,5 @@
+eclipse.preferences.version=1
+encoding//jni/LibSrc/JNIMain.cpp=UTF-8
+encoding//jni/NMain.cpp=UTF-8
+encoding//src/to/pns/Grp.java=sjis
+separateDerivedEncodings=true

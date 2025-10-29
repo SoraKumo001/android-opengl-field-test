@@ -1,0 +1,38 @@
+uniform sampler2D texture0;
+precision mediump float;
+varying vec2 v_texPoint;
+varying vec2 v_texCoord[9];
+varying vec4 v_color;
+
+const vec4 al = vec4(vec2(2.0),vec2(0.5)) * vec4(1.0/3.0);
+
+void main()
+{
+
+	vec2 p2 = v_texPoint-vec2(1.0,0.0);
+	vec4 vv = vec4(v_texPoint*v_texPoint,p2*p2);
+
+
+	vec4 v = vec4(v_texPoint,vec2(sqrt(vv.x+vv.y),sqrt(vv.z+vv.w)))-vec4(vec2(0.5),vec2(0.7071));
+	vec4 ww = abs(vec4(v.x,v.y,v.z,v.w)) * al;
+	vec4 m = max(-v,vec4(0)) * al;
+	vec4 p = max(v,vec4(0)) * al;
+
+	gl_FragColor =  texture2D(texture0,v_texCoord[3])*m.x
+		+texture2D(texture0,v_texCoord[1])*p.x
+		+texture2D(texture0,v_texCoord[4])*m.y
+		+texture2D(texture0,v_texCoord[2])*p.y
+		+texture2D(texture0,v_texCoord[5])*m.z;
+//		+texture2D(texture0,v_texCoord[8])*p.z
+//		+texture2D(texture0,v_texCoord[7])*p.w
+//		+texture2D(texture0,v_texCoord[6])*m.w;
+
+
+
+
+	gl_FragColor +=  texture2D(texture0,v_texCoord[0])*(1.0-ww.x-ww.y-ww.z-ww.w);
+
+//	gl_FragColor = texture2D(texture0,v_texCoord[0]) * v_color;
+	//if( gl_FragColor.a < 0.01 )
+	//	discard;
+}

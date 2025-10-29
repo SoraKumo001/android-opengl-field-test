@@ -1,0 +1,39 @@
+# Built application files
+*.apk
+*.ap_
+*.dex
+
+# Files for the Dalvik VM
+*.class
+
+# Generated files
+bin/
+gen/
+obj/
+
+# Eclipse project files
+.classpath
+.project
+.cproject
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Gradle files
+.gradle/
+build/
+
+# Android Studio and IntelliJ IDEA files
+.idea/
+.externalNativeBuild/
+.cxx/
+captures/
+*.iml
+*.ipr
+*.iws
+
+# Keystore files
+*.keystore
+
+# User-specific files
+.DS_Store
